@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kulinerin Aja - Web Based Order System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap");
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      .bg-orange-primary {
+        background-color: #f46b09;
+      }
+      .text-orange-primary {
+        color: #f46b09;
+      }
+
+      /* Gaya Dialog Animation (Slide Up sesuai sketsa whiteboard) */
+      .modal-enter {
+        animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-900">
+    <nav
+      class="bg-white/80 backdrop-blur-md fixed w-full z-50 border-b border-slate-200"
+    >
+      <div
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <h1
+          class="text-2xl font-extrabold text-orange-primary tracking-tighter"
+        >
+          KULINERIN<span class="text-slate-900 italic">AJA</span>
+        </h1>
+
+        <div
+          class="hidden md:flex space-x-8 font-bold text-sm uppercase tracking-wider"
+        >
+          <a href="#home" class="hover:text-orange-500 transition">Home</a>
+          <a href="#tentang" class="hover:text-orange-500 transition">About</a>
+          <a href="#menu" class="hover:text-orange-500 transition">Menu</a>
+        </div>
+
+        <button
+          onclick="toggleCart()"
+          class="relative p-2 bg-slate-100 rounded-full hover:bg-orange-100 transition group"
+        >
+          <i
+            class="fas fa-shopping-basket text-xl group-hover:text-orange-600"
+          ></i>
+          <span
+            id="cart-count"
+            class="absolute -top-1 -right-1 bg-orange-600 text-white text-[10px] rounded-full h-5 w-5 flex items-center justify-center font-bold"
+            >0</span
+          >
+        </button>
+      </div>
+    </nav>
+
+    <header id="home" class="pt-32 pb-20 bg-white">
+      <div
+        class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12"
+      >
+        <div class="md:w-1/2">
+          <span
+            class="px-4 py-1.5 bg-orange-100 text-orange-700 text-xs font-bold rounded-full mb-6 inline-block uppercase tracking-widest"
+          >
+            Project Kelompok (2-3 Orang)
+          </span>
+          <h2
+            class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight tracking-tight"
+          >
+            Order Kuliner <br /><span
+              class="text-orange-primary underline decoration-slate-200"
+              >Anti Ribet.</span
+            >
+          </h2>
+          <p class="text-slate-500 text-lg mb-10 leading-relaxed max-w-lg">
+            Sesuai deskripsi project, "Kulinerin Aja" adalah sistem
+            <strong>Web-Based</strong> untuk mempermudah pesanan makanan tanpa
+            harus antre lama.
+          </p>
+          <div class="flex gap-4">
+            <a
+              href="#menu"
+              class="bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold shadow-xl hover:bg-orange-600 transition flex items-center gap-2"
+            >
+              Lihat Menu <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+        <div class="md:w-1/2 relative">
+          <div
+            class="absolute -top-6 -left-6 w-24 h-24 bg-orange-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"
+          ></div>
+          <img
+            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80"
+            class="rounded-[2.5rem] shadow-2xl border-8 border-white relative z-10"
+          />
+        </div>
+      </div>
+    </header>
+
+    <section id="tentang" class="py-24 bg-slate-50">
+      <div class="container mx-auto px-6">
+        <div class="max-w-4xl mx-auto text-center">
+          <h3 class="text-3xl font-extrabold mb-8 italic">Tentang Aplikasi</h3>
+          <p class="text-slate-600 text-xl leading-relaxed mb-10">
+            Kulinerin Aja dikembangkan untuk memenuhi tugas kelompok dengan
+            standar industri. Kami terinspirasi dari kurikulum
+            <span class="font-bold text-slate-900">Dicoding Indonesia</span>
+            untuk membangun ekosistem digital yang jos dan user-friendly.
+          </p>
+          <div class="flex flex-wrap justify-center gap-8">
+            <div
+              class="flex items-center gap-3 bg-white px-6 py-3 rounded-2xl shadow-sm border border-slate-100"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="py-24 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="flex justify-between items-end mb-12">
+          <div>
+            <h3 class="text-3xl font-extrabold uppercase tracking-tighter">
+              Menu Inventory
+            </h3>
+            <div class="h-1.5 w-20 bg-orange-primary mt-2"></div>
+          </div>
+        </div>
+        <div
+          id="product-list"
+          class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6"
+        ></div>
+      </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white py-20 border-t-8 border-orange-500">
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-extrabold text-orange-primary italic mb-6">
+          KULINERIN
+        </h2>
+        <div class="flex justify-center space-x-8 mb-12">
+          <a href="#" class="text-3xl hover:text-orange-400 transition"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+          <a href="#" class="text-3xl hover:text-orange-400 transition"
+            ><i class="fab fa-instagram"></i
+          ></a>
+        </div>
+        <div
+          class="text-[10px] text-slate-500 uppercase font-bold tracking-[0.3em]"
+        >
+          &copy; 2026 Web Project // Developed by IT Kid Squad
+        </div>
+      </div>
+    </footer>
+
+    <div
+      id="cart-modal"
+      class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] hidden flex justify-end"
+    >
+      <div class="bg-white w-full max-w-md h-full shadow-2xl p-8 flex flex-col">
+        <div class="flex justify-between items-center mb-8 border-b pb-6">
+          <h3 class="font-extrabold text-2xl uppercase tracking-tighter">
+            Keranjang
+          </h3>
+          <button
+            onclick="toggleCart()"
+            class="text-4xl text-slate-300 hover:text-slate-900 transition"
+          >
+            &times;
+          </button>
+        </div>
+        <div id="cart-items" class="flex-grow space-y-4 overflow-y-auto"></div>
+        <div class="border-t pt-8 mt-6">
+          <div class="flex justify-between text-xl font-extrabold mb-8">
+            <span>TOTAL:</span>
+            <span id="cart-total" class="text-orange-primary">Rp 0</span>
+          </div>
+          <button
+            onclick="checkout()"
+            class="w-full bg-slate-900 text-white py-5 rounded-2xl font-bold uppercase tracking-widest hover:bg-orange-600 shadow-lg active:scale-95 transition"
+          >
+            Lanjut ke WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="dialog-overlay"
+      class="fixed inset-0 bg-slate-900/80 z-[200] hidden flex items-center justify-center p-6"
+    >
+      <div
+        id="custom-dialog"
+        class="bg-white rounded-[2rem] p-8 max-w-md w-full shadow-2xl modal-enter border-b-[10px] border-orange-500"
+      >
+        <div
+          class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6"
+        >
+          <i class="fas fa-paper-plane text-orange-600 text-2xl"></i>
+        </div>
+        <h3
+          id="dialog-title"
+          class="text-slate-900 font-extrabold text-2xl mb-2 uppercase tracking-tight"
+        ></h3>
+        <p id="dialog-desc" class="text-slate-500 mb-8 leading-relaxed"></p>
+        <div class="flex gap-4">
+          <button
+            onclick="closeDialog()"
+            class="flex-1 bg-slate-100 py-4 rounded-xl font-bold text-sm uppercase"
+          >
+            Batal
+          </button>
+          <button
+            id="dialog-confirm-btn"
+            class="flex-1 bg-slate-900 text-white py-4 rounded-xl font-bold text-sm uppercase hover:bg-orange-600 transition"
+          >
+            Sikat!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: "Ayam Geprek Jumbo",
+          price: 20000,
+          img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400",
+        },
+        {
+          id: 2,
+          name: "Nasi Goreng Spesial",
+          price: 25000,
+          img: "https://blackgarlic.id/wp-content/uploads/2023/12/Tips-Membuat-Nasgor-Enak-untuk-Jualan.jpeg",
+        },
+        {
+          id: 3,
+          name: "Mie Goreng Nyemek",
+          price: 18000,
+          img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400",
+        },
+        {
+          id: 4,
+          name: "Kopi Susu Aren",
+          price: 15000,
+          img: "https://coffeeland.co.id/wp-content/uploads/2019/11/kopi-susu-534x800.jpg",
+        },
+        {
+          id: 5,
+          name: "Es Teh Manis",
+          price: 5000,
+          img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400",
+        },
+      ];
+
+      let cart = [];
+
+      function initMenu() {
+        const list = document.getElementById("product-list");
+        products.forEach((p) => {
+          list.innerHTML += `
+            <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                <img src="${p.img}" class="w-full h-40 object-cover rounded-2xl mb-4">
+                <h4 class="font-extrabold text-sm uppercase mb-1 truncate">${p.name}</h4>
+                <p class="text-orange-primary font-extrabold mb-4">Rp ${p.price.toLocaleString("id-ID")}</p>
+                <button onclick="addToCart(${p.id})" class="w-full bg-slate-50 text-slate-900 py-3 rounded-xl text-xs font-bold hover:bg-slate-900 hover:text-white transition">+ Add</button>
+            </div>
+          `;
+        });
+      }
+
+      function toggleCart() {
+        document.getElementById("cart-modal").classList.toggle("hidden");
+      }
+
+      function addToCart(id) {
+        cart.push(products.find((p) => p.id === id));
+        updateUI();
+      }
+
+      function removeItem(index) {
+        cart.splice(index, 1);
+        updateUI();
+      }
+
+      function updateUI() {
+        document.getElementById("cart-count").innerText = cart.length;
+        const container = document.getElementById("cart-items");
+        container.innerHTML = "";
+        let total = 0;
+        cart.forEach((item, index) => {
+          total += item.price;
+          container.innerHTML += `
+            <div class="flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                <div>
+                    <p class="font-extrabold text-xs uppercase leading-none mb-1">${item.name}</p>
+                    <p class="text-orange-primary text-sm font-bold">Rp ${item.price.toLocaleString("id-ID")}</p>
+                </div>
+                <button onclick="removeItem(${index})" class="text-slate-300 hover:text-red-500 transition"><i class="fas fa-trash-alt"></i></button>
+            </div>
+          `;
+        });
+        document.getElementById("cart-total").innerText =
+          `Rp ${total.toLocaleString("id-ID")}`;
+      }
+
+      function showCustomDialog(title, desc, confirmAction) {
+        document.getElementById("dialog-title").innerText = title;
+        document.getElementById("dialog-desc").innerText = desc;
+        document.getElementById("dialog-overlay").classList.remove("hidden");
+        document.getElementById("dialog-confirm-btn").onclick = confirmAction;
+      }
+
+      function closeDialog() {
+        document.getElementById("dialog-overlay").classList.add("hidden");
+      }
+
+      function checkout() {
+        if (cart.length === 0) return alert("Keranjang masih kosong!");
+        const total = document.getElementById("cart-total").innerText;
+        showCustomDialog(
+          "Gass Order?",
+          `Total belanjaan kamu ${total}. Klik 'Sikat!' buat kirim pesanan ini ke WhatsApp penjual sekarang.`,
+          () => {
+            let listString = "";
+            cart.forEach((i, idx) => (listString += `${idx + 1}. ${i.name}\n`));
+            const teks = `Halo Kulinerin!\n\nOrderan baru nih:\n${listString}\n*Total Tagihan: ${total}*\n\nMohon dikonfirmasi ya!`;
+            window.open(
+              `https://wa.me/62882006535963?text=${encodeURIComponent(teks)}`,
+              "_blank",
+            );
+            closeDialog();
+          },
+        );
+      }
+
+      initMenu();
+    </script>
+  </body>
+</html>
